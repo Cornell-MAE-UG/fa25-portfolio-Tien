@@ -5,4 +5,4 @@ description: Class Assignment
 ---
 
 <h1> Fluid Mechanical Dissection </h1>
-<h2> I will be dissecting a fluid machine... </h2>
+<h2> I will be dissecting a central pneumatic hi-speed air sander... </h2>
