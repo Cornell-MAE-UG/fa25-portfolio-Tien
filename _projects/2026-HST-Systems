@@ -4,6 +4,8 @@ title: MAE 3260 – System Dynamics
 description: Class Assignment
 ---
 
-<h1> System Dynamics </h1>
-<h2> We are analyzing the Hubble Space Telescope... </h2>
-![Satellite File](/fa25-portfolio-Tien/assets/images/MAE3260_FinalGroupWork_proposal_template.docx(1).pdf)
+<iframe
+    src="/fa25-portfolio-Tien/assets/images/MAE3260_FinalGroupWork_proposal_template.docx(1).pdf"
+    width="100%"
+    height="600px">
+</iframe>
