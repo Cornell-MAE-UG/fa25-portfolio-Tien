@@ -15,46 +15,57 @@ Design a non-ratcheting, 3/8-inch horizontally indicating torque wrench rated fo
 - Yield safety factor: \(X_0 = 2\)
 - Crack-growth safety factor: \(X_K = 2\)
 - Fatigue stress safety factor: \(X_S = 1.5\)
-- The wrench must sustain a fully reversed torque of \(T = \pm 600\ \text{in·lbf}\) for \(10^5\) cycles.
-- Required deflection: \(> 1\ \text{in}\)
+- The wrench must sustain a fully reversed torque of T = 600textin·lbf for 10^5 cycles.
+- Required deflection: 1in
 
-## Material Selection
-
-I used MATLAB calculations to help determine the appropriate material for the wrench. I used the following values to guide my material selection
-
-Max Normal Stress (ksi) | Fracture Toughness KIC (ksi*in^1/2)| Fatigue Strength at 10^5 cycles (ksi)
-----|---|-------
-35.56 | 28.233 | 53.33
-
-
-I used the Granta database to compare candidate materials and selected **titanium, metastable-beta alloy, Ti-3Al-8V-6Cr-4Zr-4Mo**.
-
-
-
+# Baseline Design
 **CAD of the wrench**
-L = 20
+L = 16 for baseline, 20 for my design
 h = 0.45
 b = 0.5
-**Relevant material properties**
+Steel M42
 
+## Comparing Baseline Hand Calculations vs. FEM
+Analysis | Max Normal Stress (ksi)| Deflection (in)
+---|---|--
+Hand Calculation (MATLAB) | 35.56 | 0.421
+FEM (Ansys) | 77.7 | 0.466
+
+The FEM shows stress concentrations near the intersection of the drive and handle. This is because there are sharp corners there. That is why the maximum stress from FEM is much greater than the hand calculation. If I ignore stress concentrations, and just consider the handle, I can see that the max stress from the hand calculations mostly agree with FEM. The hand calculations predict a lower deflection than the FEM. This is due different boundary conditions. The hand calculations assume the whole end of the wrench's drive is fixed (beam bending assumption), while the FEM set the upper section of the drive fixed. This difference in boundary conditions allows the FEM simulation to deflect more, since the bottom of the drive isn't fixed, unlike the hand calculation assumption. 
+
+# My Design
+
+**CAD of my Design**
+
+I used MATLAB calculations to help determine the appropriate material for the wrench. I used the following values to guide my material selection I used the Granta database to compare candidate materials and selected **titanium, metastable-beta alloy, Ti-3Al-8V-6Cr-4Zr-4Mo**.
+
+### Material Property Comparison
 Comparison|Young's Modulus (10^6 psi) | Yield Strength (ksi) | Possion's Ratio | Fracture Toughness (ksi*in^1/2)| Fatigue Strength (ksi) | Deflection, MATLAB (in) | 
 ---|---|---|---|---|--|--
 Requirement | _ | > 35.56 | - | > 28.233 | > 53.33 | > 1
-Ti | 15.4 |  _ | 0.36 | _ | _ | 1.3682
+Baseline  | 32 | 370 | 0.29 | 15 | 150 | 0.421
+Ti | 15.4 |  160 | 0.36 | 54.6 | 117 | 1.3682
 
-This titanium material costs **12.9USD/lb** and has a density of **0.174lb/in^3**.
+**Boundary Conditions**
 
-My material is recyclable, has a mass of approximately **0.834 lb**, so the estimated material cost of **$11.85 USD** for this device. It also has good machinability and is not susceptible to stress-corrosion cracking. Its low elastic modulus allowed me to pass my deflection requirement without creating a very long handle.
+**Normal Stress of my design**
+
+## Comparing Hand Calculations vs. FEM for my design
+Analysis | Max Normal Stress (ksi)| Deflection (in)
+---|---|--
+Hand Calculation (MATLAB) | 35.56 | 1.3682
+FEM (Ansys) | 77.7 | 1.2161
+
+FEM predicted a lower deflection than my hand calculations because it doesn't consider my fillet. My fillet adds a little material, increasing the moment of inertia, which increases stiffness and therefore decreases the deflection just a little bit. Of course, the FEM shows stress concentrations so the max stress there is much greater, but when just looking at the handle, it mostly agrees with the beam bending assumption from my hand calculations.
+
+This titanium material costs **12.9USD/lb** and has a density of **0.174lb/in^3**. It is recyclable, has a mass of approximately **0.834 lb**, so the estimated material cost of **$11.85 USD** for this device. It also has good machinability and is not susceptible to stress-corrosion cracking. Its low elastic modulus allowed me to pass my deflection requirement without creating a very long handle.
 
 ## FEM analysis
 
 **Boundary Conditions**
 
 
-Analysis | Max Normal Stress (ksi)| Deflection (in)
----|---|--
-Hand Calculation (MATLAB) | 35.56 | 1.3682
-FEM (Ansys) | 77.7 | 1.2161
+
 
 
 
@@ -96,37 +107,6 @@ sa = XS*max_stress % ksi, for 10^5 cycles
 x_P = M*L^2/(3*E*I)
 ```
 
-## Key Equations
-
-Second moment of area for a rectangular cross-section:
-
-\[
-I = \frac{bh^3}{12}
-\]
-
-Maximum bending stress:
-
-\[
-\sigma_{\max} = \frac{Mc}{I}
-\]
-
-Yield-strength requirement:
-
-\[
-S_y \geq X_0 \sigma_{\max}
-\]
-
-Fracture-toughness requirement:
-
-\[
-K_{IC} \geq X_K(1.12)\sqrt{\pi a}\,\sigma_{\max}
-\]
-
-Estimated cantilever deflection:
-
-\[
-\delta = \frac{ML^2}{3EI}
-\]
 
 ## Reflection
 
