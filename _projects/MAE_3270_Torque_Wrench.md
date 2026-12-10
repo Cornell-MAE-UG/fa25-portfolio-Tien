@@ -19,7 +19,7 @@ Design a non-ratcheting, 3/8-inch horizontally indicating torque wrench rated fo
 - Required deflection: 1in
 
 # Wrench Geometry for both Baseline and My Unique Design
-![CAD_Base](/fa25-portfolio-Tien/assets/wrench/CAD
+![CAD_Base](/fa25-portfolio-Tien/assets/wrench/CAD)
 
 L = 16 for baseline, 20 for my design
 h = 0.45
@@ -177,7 +177,7 @@ FEM predicted a lower deflection than my hand calculations because it doesn't co
 
 This titanium material costs **12.9USD/lb** and has a density of **0.174lb/in^3**. It is recyclable, has a mass of approximately **0.834 lb**, so the estimated material cost of **$11.85 USD** for this device. It also has good machinability and is not susceptible to stress-corrosion cracking. Its low elastic modulus allowed me to pass my deflection requirement without creating a very long handle.
 
-
+![CAD_Base](/fa25-portfolio-Tien/assets/wrench/Ti_props)
 
 ## MATLAB Analysis
 
