@@ -4,7 +4,7 @@ title: MAE 3270 – Mechanics of Engineering Materials
 description: Designing a horizontally indicating torque wrench
 ---
 
-# Designing a Horizontally Indicating Torque Wrench
+#Designing a Horizontally Indicating Torque Wrench
 
 ## Objective
 
@@ -19,17 +19,22 @@ Design a non-ratcheting, 3/8-inch horizontally indicating torque wrench rated fo
 - Required deflection: 1in
 
 # Wrench Geometry for both Baseline and My Unique Design
-![CAD_Base](/fa25-portfolio-Tien/assets/wrench/CAD)
+![CAD](/fa25-portfolio-Tien/assets/wrench/CAD.png)
+Figure 1: CAD screenshot of my unique design. Baseline design has similar dimensions; differences are noted in the figure.
 
-L = 16 for baseline, 20 for my design
-h = 0.45
-b = 0.5
+L = 16in for baseline, 20in for my design
+h = 0.45in
+b = 0.5in
+0.05in radius fillets
+Baseline Material: M42 Steel
 
 **Boundary Conditions for FEM Baseline***
 ![BC Ti](/fa25-portfolio-Tien/assets/wrench/Baseline/bc_base.png)
+Figure 2: Boundary Condition Diagram for FEM of Baseline design
 
 **Normal Stress of Baseline FEM**
 ![norm Ti](/fa25-portfolio-Tien/assets/wrench/Baseline/normal_stress_base.png)
+Figure 3: FEM Normal Stress of Baseline Design
 
 ## Comparing Baseline Hand Calculations vs. FEM
 <table>
@@ -53,24 +58,30 @@ b = 0.5
     </tr>
   </tbody>
 </table>
+Table 1
+
 note that the FEM shows stress concentrations from sharp corners, which wasn't considered in the hand calculations. Look at the normal stress plot of a line along the handle; if I disregard the stress concentration, FEM says max normal stress is ~35ksi, which agrees with my hand calculation. 
 
 **FEM deformation, baseline**
 ![def_Ti](/fa25-portfolio-Tien/assets/wrench/Baseline/deformation_base.png)
+Figure 4: FEM deformation of baseline design
 
 The FEM shows stress concentrations near the intersection of the drive and handle. This is because there are sharp corners there. That is why the maximum stress from FEM is much greater than the hand calculation. If I ignore stress concentrations, and just consider the handle, I can see that the max stress from the hand calculations mostly agree with FEM. The hand calculations predict a lower deflection than the FEM. This is due different boundary conditions. The hand calculations assume the whole end of the wrench's drive is fixed (beam bending assumption), while the FEM set the upper section of the drive fixed. This difference in boundary conditions allows the FEM simulation to deflect more, since the bottom of the drive isn't fixed, unlike the hand calculation assumption. 
 
 **Normal Stress along the handle, baseline**
 ![line base](/fa25-portfolio-Tien/assets/wrench/Baseline/line_stress_base.png)
 ![line plot_base](/fa25-portfolio-Tien/assets/wrench/Baseline/line_stress_plot.png)
+Figure 5: Normal stress along the handle. When disregarding the drive, maximum normal stress along the handle is similar to beam bending assumption from hand calculations (~34-36ksi).
 
 **Close up at drive-handle stress concentrations, baseline**
 ![line base](/fa25-portfolio-Tien/assets/wrench/Baseline/stress_conc_base.png)
+Figure 6: Close up at stress concentrations near sharp corners where the driver and handle meet. 
 
 # My Design
 
-**CAD of my Design**
-![CAD_Ti](/fa25-portfolio-Tien/assets/wrench/Baseline/cad_ti.png)
+# Wrench Geometry for both Baseline and My Unique Design
+![CAD](/fa25-portfolio-Tien/assets/wrench/CAD.png)
+Figure 7: CAD screenshot of my unique design. Baseline design has similar dimensions; differences are noted in the figure.
 
 I used MATLAB calculations to help determine the appropriate material for the wrench. I used the following values to guide my material selection I used the Granta database to compare candidate materials and selected **titanium, metastable-beta alloy, Ti-3Al-8V-6Cr-4Zr-4Mo**.
 
@@ -118,7 +129,7 @@ I used MATLAB calculations to help determine the appropriate material for the wr
     </tr>
   </tbody>
 </table>
-
+Table 2
 
 Factor of safeties for baseline:
 ```matlab
@@ -137,12 +148,15 @@ When checking back with the factor of safety constraints, I can see that my desi
 
 **Boundary Conditions for FEM My design**
 ![BC Ti](/fa25-portfolio-Tien/assets/wrench/Ti/bc_ti.png)
+Figure 8
 
 **Normal Stress of my design**
 ![norm Ti](/fa25-portfolio-Tien/assets/wrench/Ti/normal_stress_ti.png)
+Figure 9
 
 **FEM deformation, my design**
 ![def_Ti](/fa25-portfolio-Tien/assets/wrench/Ti/deformation_ti.png)
+Figure 10
 
 ## Comparing Hand Calculations vs. FEM for my design
 <table>
@@ -166,22 +180,27 @@ When checking back with the factor of safety constraints, I can see that my desi
     </tr>
   </tbody>
 </table>
+Table 3
 
 FEM predicted a lower deflection than my hand calculations because it doesn't consider my fillet. My fillet adds a little material, increasing the moment of inertia, which increases stiffness and therefore decreases the deflection just a little bit. Of course, the FEM shows stress concentrations so the max stress there is much greater, but when just looking at the handle, it mostly agrees with the beam bending assumption from my hand calculations. If you look at the normal stress on a line along the handle, the max stress is ~36ksi, which is close the to 35.56ksi prediction from the hand calculations.
 
 **Normal Stress along the handle, my design**
 ![line Ti](/fa25-portfolio-Tien/assets/wrench/Ti/line_stress_ti.png)
 ![line plot_Ti](/fa25-portfolio-Tien/assets/wrench/Ti/line_stress_ti.png)
+Figure 11: When disregarding the drive, you can see the maximum normal stress along the handle is similar to the beam bending assumption from hand calculations (~36ksi).
+
 **Close up at drive-handle stress concentrations, my design**
 ![line Ti](/fa25-portfolio-Tien/assets/wrench/Ti/stress_conc_Ti.png)
+Figure 12: Close up of stress concentrations near fillets of my unique design.
 
 This titanium material costs **12.9USD/lb** and has a density of **0.174lb/in^3**. It is recyclable, has a mass of approximately **0.834 lb**, so the estimated material cost of **$11.85 USD** for this device. It also has good machinability and is not susceptible to stress-corrosion cracking. Its low elastic modulus allowed me to pass my deflection requirement without creating a very long handle.
 
-![CAD_Base](/fa25-portfolio-Tien/assets/wrench/Ti_props)
+![CAD_Base](/fa25-portfolio-Tien/assets/wrench/Ti_props.png)
+Figure 13: Granta Screenshot of my unique material choice for the torque wrench.
 
 ## MATLAB Analysis
 
-The following MATLAB script calculates the design constraints and estimates the wrench's deflection.
+The following MATLAB script calculates the design constraints, estimates the wrench's deflection, and checks the factor of safety of the wrench based on  material properties and geometry.
 
 ```matlab
 % all in (in)
