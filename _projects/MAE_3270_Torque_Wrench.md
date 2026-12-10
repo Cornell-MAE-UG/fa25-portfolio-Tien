@@ -80,7 +80,7 @@ Figure 6: Close up at stress concentrations near sharp corners where the driver 
 # My Design
 
 # Wrench Geometry for both Baseline and My Unique Design
-![CAD](/fa25-portfolio-Tien/assets/wrench/CAD.png)
+![CAD](/fa25-portfolio-Tien/assets/wrench/CAD.jpeg)
 Figure 7: CAD screenshot of my unique design. Baseline design has similar dimensions; differences are noted in the figure.
 
 I used MATLAB calculations to help determine the appropriate material for the wrench. I used the following values to guide my material selection I used the Granta database to compare candidate materials and selected **titanium, metastable-beta alloy, Ti-3Al-8V-6Cr-4Zr-4Mo**.
@@ -256,5 +256,5 @@ XS_ti = sa_ti/max_stress
 
 ## Reflection
 
-One factor I would consider when designing this wrench would be how I am manufacturing this device, and how much it costs to machine this shape from the bulk material. For example, am I using additive or subtractive manufacturing? How hard is it to lathe this material? I would also consider the carbon footprint of the transportation of the bulk material and machining it to its final form. Besides Google and AI, I would consult websites. Lifelong learning is essential for engineers because discoveries and innovations are constantly made, so we must adapt to keep up with the industry's pace. I envision myself talking with co-workers, reading papers or magazines, and keeping in touch with professors and experts to keep up with the innovations in engineering.
+One factor I would consider when designing this wrench would be how I am manufacturing this device, and how much it costs to machine this shape from the bulk material. For example, am I using additive or subtractive manufacturing? How hard is it to lathe this material? I would also consider the carbon footprint of the transportation of the bulk material and machining it to its final form. Besides Google and AI, I would consult websites or resources such as ASTM or ISO to read standard manufacturing, experimental testing, and other industry standards. Lifelong learning is essential for engineers because discoveries and innovations are constantly made, so we must adapt to keep up with the industry's pace. I envision myself talking with co-workers, reading papers or magazines, and keeping in touch with professors and experts to keep up with the innovations in engineering.
 
