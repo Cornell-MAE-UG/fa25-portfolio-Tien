@@ -30,7 +30,7 @@ Baseline Material: M42 Steel
 
 **Boundary Conditions for FEM Baseline**
 ![BC Ti](/fa25-portfolio-Tien/assets/wrench/Baseline/bc_base.png)
-Figure 2: Boundary Condition Diagram for FEM of Baseline design
+Figure 2: Boundary Condition Diagram for FEM of Baseline design. The top part of the drive has 0 displacement, and the face at the end of the handle is loaded at 37.5lbf.
 
 **Normal Stress of Baseline FEM**
 ![norm Ti](/fa25-portfolio-Tien/assets/wrench/Baseline/normal_stress_base.png)
@@ -148,7 +148,7 @@ When checking back with the factor of safety constraints, I can see that my desi
 
 **Boundary Conditions for FEM My design**
 ![BC Ti](/fa25-portfolio-Tien/assets/wrench/Ti/bc_ti.png)
-Figure 8
+Figure 8. The top part of the drive has 0 displacement, and the face at the end of the handle is loaded at 30lbf.
 
 **Normal Stress of my design**
 ![norm Ti](/fa25-portfolio-Tien/assets/wrench/Ti/normal_stress_ti.png)
