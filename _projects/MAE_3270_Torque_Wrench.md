@@ -4,7 +4,7 @@ title: MAE 3270 – Mechanics of Engineering Materials
 description: Designing a horizontally indicating torque wrench
 ---
 
-#Designing a Horizontally Indicating Torque Wrench
+# Designing a Horizontally Indicating Torque Wrench
 
 ## Objective
 
@@ -15,11 +15,11 @@ Design a non-ratcheting, 3/8-inch horizontally indicating torque wrench rated fo
 - Yield safety factor: \(X_0 = 2\)
 - Crack-growth safety factor: \(X_K = 2\)
 - Fatigue stress safety factor: \(X_S = 1.5\)
-- The wrench must sustain a fully reversed torque of T = 600textin·lbf for 10^5 cycles.
+- The wrench must sustain a fully reversed torque of T = 600in·lbf for 10^5 cycles.
 - Required deflection: 1in
 
 # Wrench Geometry for both Baseline and My Unique Design
-![CAD](/fa25-portfolio-Tien/assets/wrench/CAD.png)
+![CAD](/fa25-portfolio-Tien/assets/wrench/CAD.jpeg)
 Figure 1: CAD screenshot of my unique design. Baseline design has similar dimensions; differences are noted in the figure.
 
 L = 16in for baseline, 20in for my design
@@ -28,7 +28,7 @@ b = 0.5in
 0.05in radius fillets
 Baseline Material: M42 Steel
 
-**Boundary Conditions for FEM Baseline***
+**Boundary Conditions for FEM Baseline**
 ![BC Ti](/fa25-portfolio-Tien/assets/wrench/Baseline/bc_base.png)
 Figure 2: Boundary Condition Diagram for FEM of Baseline design
 
@@ -144,7 +144,7 @@ X0_ti = 4.5000
 XK_ti = 3.8678
 XS_ti = 3.2906
 ```
-When checking back with the factor of safety constraints, I can see that my design is passes easily, compared to the baseline design. 
+When checking back with the factor of safety constraints, I can see that my design passes easily, compared to the baseline design. 
 
 **Boundary Conditions for FEM My design**
 ![BC Ti](/fa25-portfolio-Tien/assets/wrench/Ti/bc_ti.png)
@@ -190,7 +190,7 @@ FEM predicted a lower deflection than my hand calculations because it doesn't co
 Figure 11: When disregarding the drive, you can see the maximum normal stress along the handle is similar to the beam bending assumption from hand calculations (~36ksi).
 
 **Close up at drive-handle stress concentrations, my design**
-![line Ti](/fa25-portfolio-Tien/assets/wrench/Ti/stress_conc_Ti.png)
+![line Ti](/fa25-portfolio-Tien/assets/wrench/Ti/stress_conc_ti.png)
 Figure 12: Close up of stress concentrations near fillets of my unique design.
 
 This titanium material costs **12.9USD/lb** and has a density of **0.174lb/in^3**. It is recyclable, has a mass of approximately **0.834 lb**, so the estimated material cost of **$11.85 USD** for this device. It also has good machinability and is not susceptible to stress-corrosion cracking. Its low elastic modulus allowed me to pass my deflection requirement without creating a very long handle.
@@ -256,5 +256,5 @@ XS_ti = sa_ti/max_stress
 
 ## Reflection
 
-One factor I would consider when designing this wrench would how I am manufacturing this device, and how much it costs to machine this shape from the bulk material. I would also consider the carbon footprint of the transportation of the bulk material and machining it to its final form. Besides Google and AI, I would consult websites . Lifelong learning is essential for engineers because discoveries and innovations are constantly made, so we must adapt to keep up with the industry's pace. I envision myself talking with co-workers, reading papers or magazines, and keeping in touch with professors and experts to keep up with the innovations in engineering.
+One factor I would consider when designing this wrench would be how I am manufacturing this device, and how much it costs to machine this shape from the bulk material. For example, am I using additive or subtractive manufacturing? How hard is it to lathe this material? I would also consider the carbon footprint of the transportation of the bulk material and machining it to its final form. Besides Google and AI, I would consult websites. Lifelong learning is essential for engineers because discoveries and innovations are constantly made, so we must adapt to keep up with the industry's pace. I envision myself talking with co-workers, reading papers or magazines, and keeping in touch with professors and experts to keep up with the innovations in engineering.
 
