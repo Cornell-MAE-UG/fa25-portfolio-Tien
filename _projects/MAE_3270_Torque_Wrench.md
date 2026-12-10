@@ -33,10 +33,10 @@ Steel M42
 ![norm Ti](/fa25-portfolio-Tien/assets/wrench/Baseline/normal_stress_base.png)
 
 ## Comparing Baseline Hand Calculations vs. FEM
-Analysis | Max Normal Stress (ksi)| Deflection (in)
----|---|--
-Hand Calculation (MATLAB) | 35.56 | 0.421
-FEM (Ansys) | 77.7 | 0.466
+|Analysis | Max Normal Stress (ksi)| Deflection (in)|
+|---|---:|--:|
+|Hand Calculation (MATLAB) | 35.56 | 0.421|
+|FEM (Ansys) | 77.7 | 0.466|
 
 **FEM deformation, baseline**
 ![def_Ti](/fa25-portfolio-Tien/assets/wrench/Baseline/deformation_base.png)
@@ -45,7 +45,7 @@ The FEM shows stress concentrations near the intersection of the drive and handl
 
 **Normal Stress along the handle, baseline**
 ![line base](/fa25-portfolio-Tien/assets/wrench/Baseline/line_stress_base.png)
-![line plot_base](/fa25-portfolio-Tien/assets/wrench/Baseline/line_stress_plot_base.png)
+![line plot_base](/fa25-portfolio-Tien/assets/wrench/Baseline/line_stress_plot.png)
 
 **Close up at drive-handle stress concentrations, baseline**
 ![line base](/fa25-portfolio-Tien/assets/wrench/Baseline/stress_conc_base.png)
@@ -58,11 +58,11 @@ The FEM shows stress concentrations near the intersection of the drive and handl
 I used MATLAB calculations to help determine the appropriate material for the wrench. I used the following values to guide my material selection I used the Granta database to compare candidate materials and selected **titanium, metastable-beta alloy, Ti-3Al-8V-6Cr-4Zr-4Mo**.
 
 ### Material Property Comparison
-Comparison|Young's Modulus (10^6 psi) | Yield Strength (ksi) | Possion's Ratio | Fracture Toughness (ksi*in^1/2)| Fatigue Strength (ksi) | Deflection, MATLAB (in) | 
----|---|---|---|---|--|--
-Requirement | _ | > 35.56 | - | > 28.233 | > 53.33 | > 1
-Baseline  | 32 | 370 | 0.29 | 15 | 150 | 0.421
-Ti | 15.4 |  160 | 0.36 | 54.6 | 117 | 1.3682
+|Comparison|Young's Modulus (10^6 psi) | Yield Strength (ksi) | Possion's Ratio | Fracture Toughness (ksi*in^1/2)| Fatigue Strength (ksi) | Deflection, MATLAB (in) | 
+|---|---:|---:|---:|---:|--:|--:|
+|Requirement | _ | > 35.56 | - | > 28.233 | > 53.33 | > 1|
+|Baseline  | 32 | 370 | 0.29 | 15 | 150 | 0.421|
+|Ti | 15.4 |  160 | 0.36 | 54.6 | 117 | 1.3682|
 
 **Boundary Conditions for FEM My design**
 ![BC Ti](/fa25-portfolio-Tien/assets/wrench/Ti/bc_ti.png)
@@ -74,16 +74,16 @@ Ti | 15.4 |  160 | 0.36 | 54.6 | 117 | 1.3682
 ![def_Ti](/fa25-portfolio-Tien/assets/wrench/Ti/deformation_ti.png)
 
 ## Comparing Hand Calculations vs. FEM for my design
-Analysis | Max Normal Stress (ksi)| Deflection (in)
----|---|--
-Hand Calculation (MATLAB) | 35.56 | 1.3682
-FEM (Ansys) | 77.7 | 1.2161
+|Analysis | Max Normal Stress (ksi)| Deflection (in)|
+|---|---:|--:|
+|Hand Calculation (MATLAB) | 35.56 | 1.3682|
+|FEM (Ansys) | 77.7 | 1.2161|
 
 FEM predicted a lower deflection than my hand calculations because it doesn't consider my fillet. My fillet adds a little material, increasing the moment of inertia, which increases stiffness and therefore decreases the deflection just a little bit. Of course, the FEM shows stress concentrations so the max stress there is much greater, but when just looking at the handle, it mostly agrees with the beam bending assumption from my hand calculations.
 
 **Normal Stress along the handle, my design**
 ![line Ti](/fa25-portfolio-Tien/assets/wrench/Ti/line_stress_ti.png)
-![line plot_Ti](/fa25-portfolio-Tien/assets/wrench/Ti/line_stress_plot_ti.png)
+![line plot_Ti](/fa25-portfolio-Tien/assets/wrench/Ti/line_stress_ti.png)
 **Close up at drive-handle stress concentrations, my design**
 ![line Ti](/fa25-portfolio-Tien/assets/wrench/Ti/stress_conc_Ti.png)
 
