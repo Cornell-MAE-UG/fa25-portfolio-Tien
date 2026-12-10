@@ -18,13 +18,12 @@ Design a non-ratcheting, 3/8-inch horizontally indicating torque wrench rated fo
 - The wrench must sustain a fully reversed torque of T = 600textin·lbf for 10^5 cycles.
 - Required deflection: 1in
 
-# Baseline Design
-![CAD_Base](/fa25-portfolio-Tien/assets/wrench/Baseline/cad_base.png)
+# Wrench Geometry for both Baseline and My Unique Design
+![CAD_Base](/fa25-portfolio-Tien/assets/wrench/CAD
 
 L = 16 for baseline, 20 for my design
 h = 0.45
 b = 0.5
-Steel M42
 
 **Boundary Conditions for FEM Baseline***
 ![BC Ti](/fa25-portfolio-Tien/assets/wrench/Baseline/bc_base.png)
@@ -49,11 +48,12 @@ Steel M42
     </tr>
     <tr>
       <td>FEM (Ansys)</td>
-      <td>77.7</td>
+      <td>94.825</td>
       <td>0.466</td>
     </tr>
   </tbody>
 </table>
+note that the FEM shows stress concentrations from sharp corners, which wasn't considered in the hand calculations. Look at the normal stress plot of a line along the handle; if I disregard the stress concentration, FEM says max normal stress is ~35ksi, which agrees with my hand calculation. 
 
 **FEM deformation, baseline**
 ![def_Ti](/fa25-portfolio-Tien/assets/wrench/Baseline/deformation_base.png)
@@ -73,13 +73,6 @@ The FEM shows stress concentrations near the intersection of the drive and handl
 ![CAD_Ti](/fa25-portfolio-Tien/assets/wrench/Baseline/cad_ti.png)
 
 I used MATLAB calculations to help determine the appropriate material for the wrench. I used the following values to guide my material selection I used the Granta database to compare candidate materials and selected **titanium, metastable-beta alloy, Ti-3Al-8V-6Cr-4Zr-4Mo**.
-
-### Material Property Comparison
-|Comparison|Young's Modulus (10^6 psi) | Yield Strength (ksi) | Possion's Ratio | Fracture Toughness (ksi*in^1/2)| Fatigue Strength (ksi) | Deflection, MATLAB (in) | 
-|---|---:|---:|---:|---:|--:|--:|
-|Requirement | _ | > 35.56 | - | > 28.233 | > 53.33 | > 1|
-|Baseline  | 32 | 370 | 0.29 | 15 | 150 | 0.421|
-|Ti | 15.4 |  160 | 0.36 | 54.6 | 117 | 1.3682|
 
 <h3>Material Property Comparison</h3>
 
@@ -126,6 +119,22 @@ I used MATLAB calculations to help determine the appropriate material for the wr
   </tbody>
 </table>
 
+
+Factor of safeties for baseline:
+```matlab
+X0_baseline = 10.4062
+XK_baseline = 1.0626
+XS_baseline = 4.2188
+```
+
+Factors of safeties for my design:
+```matlab
+X0_ti = 4.5000
+XK_ti = 3.8678
+XS_ti = 3.2906
+```
+When checking back with the factor of safety constraints, I can see that my design is passes easily, compared to the baseline design. 
+
 **Boundary Conditions for FEM My design**
 ![BC Ti](/fa25-portfolio-Tien/assets/wrench/Ti/bc_ti.png)
 
@@ -136,11 +145,6 @@ I used MATLAB calculations to help determine the appropriate material for the wr
 ![def_Ti](/fa25-portfolio-Tien/assets/wrench/Ti/deformation_ti.png)
 
 ## Comparing Hand Calculations vs. FEM for my design
-|Analysis | Max Normal Stress (ksi)| Deflection (in)|
-|---|---:|--:|
-|Hand Calculation (MATLAB) | 35.56 | 1.3682|
-|FEM (Ansys) | 77.7 | 1.2161|
-
 <table>
   <thead>
     <tr>
@@ -163,7 +167,7 @@ I used MATLAB calculations to help determine the appropriate material for the wr
   </tbody>
 </table>
 
-FEM predicted a lower deflection than my hand calculations because it doesn't consider my fillet. My fillet adds a little material, increasing the moment of inertia, which increases stiffness and therefore decreases the deflection just a little bit. Of course, the FEM shows stress concentrations so the max stress there is much greater, but when just looking at the handle, it mostly agrees with the beam bending assumption from my hand calculations.
+FEM predicted a lower deflection than my hand calculations because it doesn't consider my fillet. My fillet adds a little material, increasing the moment of inertia, which increases stiffness and therefore decreases the deflection just a little bit. Of course, the FEM shows stress concentrations so the max stress there is much greater, but when just looking at the handle, it mostly agrees with the beam bending assumption from my hand calculations. If you look at the normal stress on a line along the handle, the max stress is ~36ksi, which is close the to 35.56ksi prediction from the hand calculations.
 
 **Normal Stress along the handle, my design**
 ![line Ti](/fa25-portfolio-Tien/assets/wrench/Ti/line_stress_ti.png)
@@ -211,6 +215,23 @@ sa = XS*max_stress % ksi, for 10^5 cycles
 
 % Solving for deflection
 x_P = M*L^2/(3*E*I)
+
+% Back calculate to make sure material passes factor of safeties.
+s0_baseline = 370e3; % psi
+sa_baseline = 150e3; % psi
+KIC_baseline = 15e3; % psi*in^1/2
+
+s0_ti = 160e3; % psi
+sa_ti = 117e3; % psi
+KIC_ti = 54.6e3; % psi*in^1/2
+
+X0_baseline = s0_baseline/max_stress
+XK_baseline = KIC_baseline/(1.12*sqrt(pi*a)*max_stress)
+XS_baseline = sa_baseline/max_stress
+
+X0_ti = s0_ti/max_stress
+XK_ti = KIC_ti/(1.12*sqrt(pi*a)*max_stress)
+XS_ti = sa_ti/max_stress
 ```
 
 
