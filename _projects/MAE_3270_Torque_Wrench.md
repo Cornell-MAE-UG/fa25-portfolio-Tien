@@ -2,6 +2,7 @@
 layout: project
 title: MAE 3270 – Mechanics of Engineering Materials
 description: Designing a horizontally indicating torque wrench
+image: ![line Ti](/fa25-portfolio-Tien/assets/wrench/Ti/stress_conc_ti.png)
 ---
 
 # Designing a Horizontally Indicating Torque Wrench
@@ -60,7 +61,7 @@ Figure 3: FEM Normal Stress of Baseline Design
 </table>
 Table 1
 
-note that the FEM shows stress concentrations from sharp corners, which wasn't considered in the hand calculations. Look at the normal stress plot of a line along the handle; if I disregard the stress concentration, FEM says max normal stress is ~35ksi, which agrees with my hand calculation. 
+note that the FEM shows stress concentrations from sharp corners, which wasn't considered in the hand calculations. Look at figure 5, the normal stress plot of a line along the handle; if I disregard the stress concentration, FEM says max normal stress is ~35ksi, which agrees with my hand calculation. 
 
 **FEM deformation, baseline**
 ![def_Ti](/fa25-portfolio-Tien/assets/wrench/Baseline/deformation_base.png)
@@ -70,8 +71,7 @@ The FEM shows stress concentrations near the intersection of the drive and handl
 
 **Normal Stress along the handle, baseline**
 ![line base](/fa25-portfolio-Tien/assets/wrench/Baseline/line_stress_base.png)
-![line plot_base](/fa25-portfolio-Tien/assets/wrench/Baseline/line_stress_plot.png)
-Figure 5: Normal stress along the handle. When disregarding the drive, maximum normal stress along the handle is similar to beam bending assumption from hand calculations (~34-36ksi).
+Figure 5: Normal stress along the handle. When disregarding the drive, maximum normal stress along the handle is similar to beam bending assumption from hand calculations (~34-36ksi). I ignore the 40ksi peak because that comes from the stress concentration of the sharp corners.
 
 **Close up at drive-handle stress concentrations, baseline**
 ![line base](/fa25-portfolio-Tien/assets/wrench/Baseline/stress_conc_base.png)
@@ -182,11 +182,10 @@ Figure 10
 </table>
 Table 3
 
-FEM predicted a lower deflection than my hand calculations because it doesn't consider my fillet. My fillet adds a little material, increasing the moment of inertia, which increases stiffness and therefore decreases the deflection just a little bit. Of course, the FEM shows stress concentrations so the max stress there is much greater, but when just looking at the handle, it mostly agrees with the beam bending assumption from my hand calculations. If you look at the normal stress on a line along the handle, the max stress is ~36ksi, which is close the to 35.56ksi prediction from the hand calculations.
+FEM predicted a lower deflection than my hand calculations because it doesn't consider my fillet. My fillet adds a little material, increasing the moment of inertia, which increases stiffness and therefore decreases the deflection just a little bit. Of course, the FEM shows stress concentrations so the max stress there is much greater, but when just looking at the handle, it mostly agrees with the beam bending assumption from my hand calculations. If you look at the normal stress on a line along the handle in figure 11, the max stress is ~36ksi, which is close the to 35.56ksi prediction from the hand calculations.
 
 **Normal Stress along the handle, my design**
 ![line Ti](/fa25-portfolio-Tien/assets/wrench/Ti/line_stress_ti.png)
-![line plot_Ti](/fa25-portfolio-Tien/assets/wrench/Ti/line_stress_ti.png)
 Figure 11: When disregarding the drive, you can see the maximum normal stress along the handle is similar to the beam bending assumption from hand calculations (~36ksi).
 
 **Close up at drive-handle stress concentrations, my design**
