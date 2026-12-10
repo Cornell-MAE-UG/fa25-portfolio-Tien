@@ -33,10 +33,27 @@ Steel M42
 ![norm Ti](/fa25-portfolio-Tien/assets/wrench/Baseline/normal_stress_base.png)
 
 ## Comparing Baseline Hand Calculations vs. FEM
-|Analysis | Max Normal Stress (ksi)| Deflection (in)|
-|---|---:|--:|
-|Hand Calculation (MATLAB) | 35.56 | 0.421|
-|FEM (Ansys) | 77.7 | 0.466|
+<table>
+  <thead>
+    <tr>
+      <th>Analysis</th>
+      <th>Max Normal Stress (ksi)</th>
+      <th>Deflection (in)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Hand Calculation (MATLAB)</td>
+      <td>35.56</td>
+      <td>0.421</td>
+    </tr>
+    <tr>
+      <td>FEM (Ansys)</td>
+      <td>77.7</td>
+      <td>0.466</td>
+    </tr>
+  </tbody>
+</table>
 
 **FEM deformation, baseline**
 ![def_Ti](/fa25-portfolio-Tien/assets/wrench/Baseline/deformation_base.png)
@@ -64,6 +81,51 @@ I used MATLAB calculations to help determine the appropriate material for the wr
 |Baseline  | 32 | 370 | 0.29 | 15 | 150 | 0.421|
 |Ti | 15.4 |  160 | 0.36 | 54.6 | 117 | 1.3682|
 
+<h3>Material Property Comparison</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Comparison</th>
+      <th>Young's Modulus (10<sup>6</sup> psi)</th>
+      <th>Yield Strength (ksi)</th>
+      <th>Poisson's Ratio</th>
+      <th>Fracture Toughness (ksi·in<sup>1/2</sup>)</th>
+      <th>Fatigue Strength (ksi)</th>
+      <th>Deflection, MATLAB (in)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Requirement</td>
+      <td>—</td>
+      <td>&gt; 35.56</td>
+      <td>—</td>
+      <td>&gt; 28.233</td>
+      <td>&gt; 53.33</td>
+      <td>&gt; 1</td>
+    </tr>
+    <tr>
+      <td>Baseline</td>
+      <td>32</td>
+      <td>370</td>
+      <td>0.29</td>
+      <td>15</td>
+      <td>150</td>
+      <td>0.421</td>
+    </tr>
+    <tr>
+      <td>Ti</td>
+      <td>15.4</td>
+      <td>160</td>
+      <td>0.36</td>
+      <td>54.6</td>
+      <td>117</td>
+      <td>1.3682</td>
+    </tr>
+  </tbody>
+</table>
+
 **Boundary Conditions for FEM My design**
 ![BC Ti](/fa25-portfolio-Tien/assets/wrench/Ti/bc_ti.png)
 
@@ -78,6 +140,28 @@ I used MATLAB calculations to help determine the appropriate material for the wr
 |---|---:|--:|
 |Hand Calculation (MATLAB) | 35.56 | 1.3682|
 |FEM (Ansys) | 77.7 | 1.2161|
+
+<table>
+  <thead>
+    <tr>
+      <th>Analysis</th>
+      <th>Max Normal Stress (ksi)</th>
+      <th>Deflection (in)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Hand Calculation (MATLAB)</td>
+      <td>35.56</td>
+      <td>1.3682</td>
+    </tr>
+    <tr>
+      <td>FEM (Ansys)</td>
+      <td>77.7</td>
+      <td>1.2161</td>
+    </tr>
+  </tbody>
+</table>
 
 FEM predicted a lower deflection than my hand calculations because it doesn't consider my fillet. My fillet adds a little material, increasing the moment of inertia, which increases stiffness and therefore decreases the deflection just a little bit. Of course, the FEM shows stress concentrations so the max stress there is much greater, but when just looking at the handle, it mostly agrees with the beam bending assumption from my hand calculations.
 
