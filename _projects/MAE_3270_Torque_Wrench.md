@@ -2,7 +2,7 @@
 layout: project
 title: MAE 3270 – Mechanics of Engineering Materials
 description: Designing a horizontally indicating torque wrench
-image: ![line Ti](/fa25-portfolio-Tien/assets/wrench/Ti/stress_conc_ti.png)
+image: /assets/wrench/Ti/stress_conc_ti.png
 ---
 
 # Designing a Horizontally Indicating Torque Wrench
